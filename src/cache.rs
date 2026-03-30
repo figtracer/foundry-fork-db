@@ -174,6 +174,7 @@ impl BlockchainDbMeta {
                 block.header.excess_blob_gas().unwrap_or_default(),
                 blob_base_fee_update_fraction,
             )),
+            slot_num: 0,
         };
 
         self
@@ -355,8 +356,8 @@ impl Clone for MemDb {
 }
 
 impl DatabaseCommit for MemDb {
-    fn commit(&mut self, changes: HashMap<Address, Account>) {
-        self.do_commit(changes)
+    fn commit(&mut self, changes: alloy_primitives::map::AddressMap<Account>) {
+        self.do_commit(changes.into_iter().collect())
     }
 }
 
